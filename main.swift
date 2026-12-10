@@ -326,7 +326,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         toggleItem.state = enabled ? .on : .off
         menu.addItem(toggleItem)
 
+        // The slider row has no action, so auto-enabling would disable it (and the slider with it)
+        // the next time the menu validates its items, e.g. after a drag.
         let sub = NSMenu()
+        sub.autoenablesItems = false
         sub.addItem(sliderItem())
         let intensityItem = NSMenuItem(title: "Intensity", action: nil, keyEquivalent: "")
         intensityItem.submenu = sub
@@ -570,6 +573,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updateSliderLabel()
         let item = NSMenuItem()
         item.view = view
+        item.isEnabled = true
         return item
     }
 
